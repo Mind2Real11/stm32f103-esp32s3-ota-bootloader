@@ -334,7 +334,7 @@
             <v6Rtti>0</v6Rtti>
             <VariousControls>
               <MiscControls></MiscControls>
-              <Define>USE_HAL_DRIVER,STM32F103xB</Define>
+              <Define>USE_HAL_DRIVER,STM32F103xB,BOOTLOADER_BUILD</Define>
               <Undefine></Undefine>
               <IncludePath>../Core/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc;../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy;../Drivers/CMSIS/Device/ST/STM32F1xx/Include;../Drivers/CMSIS/Include;.\usr</IncludePath>
             </VariousControls>
@@ -559,6 +559,21 @@
               <FileName>ota_info.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\usr\ota_info.c</FilePath>
+            </File>
+            <File>
+              <FileName>boot_decision.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\usr\boot_decision.c</FilePath>
+            </File>
+            <File>
+              <FileName>boot_jump.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\usr\boot_jump.c</FilePath>
+            </File>
+            <File>
+              <FileName>boot_jump_asm.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>.\usr\boot_jump_asm.s</FilePath>
             </File>
           </Files>
         </Group>
@@ -1125,6 +1140,36 @@
               <FileName>ota_info.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\usr\ota_info.c</FilePath>
+              <FileOption>
+                <CommonProperty>
+                  <IncludeInBuild>0</IncludeInBuild>
+                </CommonProperty>
+              </FileOption>
+            </File>
+            <File>
+              <FileName>boot_decision.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\usr\boot_decision.c</FilePath>
+              <FileOption>
+                <CommonProperty>
+                  <IncludeInBuild>0</IncludeInBuild>
+                </CommonProperty>
+              </FileOption>
+            </File>
+            <File>
+              <FileName>boot_jump.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\usr\boot_jump.c</FilePath>
+              <FileOption>
+                <CommonProperty>
+                  <IncludeInBuild>0</IncludeInBuild>
+                </CommonProperty>
+              </FileOption>
+            </File>
+            <File>
+              <FileName>boot_jump_asm.s</FileName>
+              <FileType>2</FileType>
+              <FilePath>.\usr\boot_jump_asm.s</FilePath>
               <FileOption>
                 <CommonProperty>
                   <IncludeInBuild>0</IncludeInBuild>

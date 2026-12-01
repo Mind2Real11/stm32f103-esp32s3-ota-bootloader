@@ -1,14 +1,7 @@
 #pragma once
 
+#include "ota_flash.h"
 #include <stdbool.h>
-#include <stdint.h>
-
-enum
-{
-	OtaFlashAppStartAddress = 0x08004000U,
-	OtaFlashInfoStartAddress = 0x0800FC00U,
-	OtaFlashAppCapacity = OtaFlashInfoStartAddress - OtaFlashAppStartAddress
-};
 
 static inline bool bOtaFlashImageSizeValid(uint32_t u32ImageSize)
 {

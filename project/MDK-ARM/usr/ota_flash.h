@@ -4,6 +4,13 @@
 
 enum
 {
+	OtaFlashAppStartAddress = 0x08004000U,
+	OtaFlashInfoStartAddress = 0x0800FC00U,
+	OtaFlashAppCapacity = OtaFlashInfoStartAddress - OtaFlashAppStartAddress
+};
+
+enum
+{
 	OtaFlashOk = 0,
 	OtaFlashEraseOk = OtaFlashOk,
 	OtaFlashUnlockFailed,
