@@ -550,6 +550,16 @@
               <FileType>1</FileType>
               <FilePath>.\usr\main.c</FilePath>
             </File>
+            <File>
+              <FileName>ota_flash.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\usr\ota_flash.c</FilePath>
+            </File>
+            <File>
+              <FileName>ota_info.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\usr\ota_info.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
@@ -1100,6 +1110,26 @@
               <FileName>main.c</FileName>
               <FileType>1</FileType>
               <FilePath>.\usr\main.c</FilePath>
+            </File>
+            <File>
+              <FileName>ota_flash.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\usr\ota_flash.c</FilePath>
+              <FileOption>
+                <CommonProperty>
+                  <IncludeInBuild>0</IncludeInBuild>
+                </CommonProperty>
+              </FileOption>
+            </File>
+            <File>
+              <FileName>ota_info.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>.\usr\ota_info.c</FilePath>
+              <FileOption>
+                <CommonProperty>
+                  <IncludeInBuild>0</IncludeInBuild>
+                </CommonProperty>
+              </FileOption>
             </File>
           </Files>
         </Group>
