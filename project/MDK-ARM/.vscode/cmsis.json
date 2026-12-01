@@ -1,0 +1,9 @@
+{
+    "targetSet": {
+        "project": {
+            "activeTargetType": "project"
+        }
+    },
+    "activeSolution": "../project.csolution.yml",
+    "activeTarget": "project"
+}

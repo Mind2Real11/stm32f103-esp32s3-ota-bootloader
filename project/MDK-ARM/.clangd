@@ -1,0 +1,10 @@
+CompileFlags:
+  CompilationDatabase: e:\Project\OTA-Bootloader\project\MDK-ARM\out\project\project
+
+---
+If:
+  PathMatch: .*\.(c|C|h)$
+CompileFlags:
+  Add:
+    - -include
+    - e:\Project\OTA-Bootloader\project\MDK-ARM\out\project\project\compile_macros_c.h

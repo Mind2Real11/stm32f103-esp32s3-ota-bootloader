@@ -1,0 +1,17 @@
+# Keil µVision target outputs
+/project/MDK-ARM/App/
+/project/MDK-ARM/project/
+/project/MDK-ARM/*.lst
+/project/MDK-ARM/*.uvguix.*
+
+# CMSIS-Toolbox build outputs and generated local metadata
+/project/MDK-ARM/out/
+/project/MDK-ARM/tmp/
+/project/MDK-ARM/*.cbuild-idx.yml
+/project/MDK-ARM/uv2csolution.log
+/project/MDK-ARM/.cmsis/tools-environment.yml
+
+# Local assistant caches and telemetry
+/.agents/telemetry/
+/.claude/cache/
+/.tokenade/
