@@ -1,11 +1,12 @@
 #pragma once
 
 #include <stdint.h>
+#include "../../../shared/ota_wire.h"
 
 enum
 {
-	OtaFlashAppStartAddress = 0x08004000U,
-	OtaFlashInfoStartAddress = 0x0800FC00U,
+	OtaFlashAppStartAddress = OtaWireAppBase,
+	OtaFlashInfoStartAddress = OtaWireInfoBase,
 	OtaFlashAppCapacity = OtaFlashInfoStartAddress - OtaFlashAppStartAddress
 };
 

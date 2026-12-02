@@ -6,6 +6,7 @@ project:
     - pack: ARM::CMSIS-DSP@^1.10.1
   setups:
     - setup: Options for project
+      for-context: +project
       add-path:
         - ../Core/Inc
         - ../Drivers/STM32F1xx_HAL_Driver/Inc
@@ -17,6 +18,61 @@ project:
       define:
         - USE_HAL_DRIVER
         - STM32F103xB
+        - BOOTLOADER_BUILD
+      misc:
+        - C:
+            - -std=c99
+          C-CPP:
+            - -fno-rtti
+            - -funsigned-char
+            - -fshort-enums
+            - -fshort-wchar
+            - -ffunction-sections
+            - -Wno-packed
+            - -Wno-missing-variable-declarations
+            - -Wno-missing-prototypes
+            - -Wno-missing-noreturn
+            - -Wno-sign-conversion
+            - -Wno-nonportable-include-path
+            - -Wno-reserved-id-macro
+            - -Wno-unused-macros
+            - -Wno-documentation-unknown-command
+            - -Wno-documentation
+            - -Wno-license-management
+            - -Wno-parentheses-equality
+          CPP:
+            - -xc++
+            - -std=c++11
+            - -fno-exceptions
+          ASM:
+            - -masm=auto
+          Link:
+            - --map
+            - --load_addr_map_info
+            - --xref
+            - --callgraph
+            - --symbols
+            - --info sizes
+            - --info totals
+            - --info unused
+            - --info veneers
+            - --strict
+            - --summary_stderr
+            - --info summarysizes
+    - setup: Options for App
+      for-context: +App
+      add-path:
+        - ../Core/Inc
+        - ../Drivers/STM32F1xx_HAL_Driver/Inc
+        - ../Drivers/STM32F1xx_HAL_Driver/Inc/Legacy
+        - ../Drivers/CMSIS/Device/ST/STM32F1xx/Include
+        - ../Drivers/CMSIS/Include
+        - usr
+      debug: "on"
+      define:
+        - USE_HAL_DRIVER
+        - STM32F103xB
+        - USER_VECT_TAB_ADDRESS
       misc:
         - C:
             - -std=c99
@@ -59,24 +115,37 @@ project:
             - --info summarysizes
   linker:
     - script: project_project.sct
+      for-context: +project
+    - script: project_App.sct
+      for-context: +App
   groups:
     - group: Application/MDK-ARM
       files:
         - file: startup_stm32f103xb.s
     - group: Application/User/Core
+      for-context: +project
       files:
         - file: ../Core/Src/main.c
           misc:
             - CPP:
                 - -xc++
         - file: ../Core/Src/gpio.c
+        - file: ../Core/Src/usart.c
+          misc:
+            - CPP:
+                - -xc++
         - file: ../Core/Src/stm32f1xx_it.c
         - file: ../Core/Src/stm32f1xx_hal_msp.c
     - group: Drivers/STM32F1xx_HAL_Driver
+      for-context: +project
       files:
         - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c
         - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c
         - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c
+        - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c
+          misc:
+            - CPP:
+                - -xc++
         - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c
         - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c
         - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c
@@ -91,7 +160,51 @@ project:
       files:
         - file: ../Core/Src/system_stm32f1xx.c
     - group: usr
+      for-context: +project
       files:
         - file: usr/main.c
+        - file: usr/ota_uart.c
+        - file: usr/ota_update.c
+        - file: usr/ota_flash.c
+        - file: usr/ota_info.c
+        - file: usr/boot_decision.c
+        - file: usr/boot_jump.c
+        - file: usr/boot_jump_asm.s
+    - group: Application/User/Core
+      for-context: +App
+      files:
+        - file: ../Core/Src/main.c
+          misc:
+            - CPP:
+                - -xc++
+        - file: ../Core/Src/gpio.c
+        - file: ../Core/Src/usart.c
+        - file: ../Core/Src/stm32f1xx_it.c
+        - file: ../Core/Src/stm32f1xx_hal_msp.c
+    - group: Drivers/STM32F1xx_HAL_Driver
+      for-context: +App
+      files:
+        - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio_ex.c
+        - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim.c
+        - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_tim_ex.c
+        - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_uart.c
+        - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal.c
+        - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc.c
+        - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_rcc_ex.c
+        - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_gpio.c
+        - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_dma.c
+        - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_cortex.c
+        - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_pwr.c
+        - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash.c
+        - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_flash_ex.c
+        - file: ../Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_exti.c
+    - group: usr
+      for-context: +App
+      files:
+        - file: usr/main.c
+        - file: usr/ota_uart.c
+        - file: usr/ota_update.c
+        - file: usr/ota_flash.c
+        - file: usr/ota_info.c
   components:
     - component: ARM::CMSIS:CORE

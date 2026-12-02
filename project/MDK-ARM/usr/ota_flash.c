@@ -128,21 +128,7 @@ int iOtaFlashWriteApp(const OtaFlashWriteBlock *pstWriteBlock, uint32_t *pu32Fai
 
 uint32_t u32OtaFlashCrc32(const volatile uint8_t *pu8Data, uint32_t u32Length)
 {
-	uint32_t u32Crc32 = UINT32_MAX;
-	for (uint32_t u32Index = 0U; u32Index < u32Length; ++u32Index)
-	{
-		u32Crc32 ^= pu8Data[u32Index];
-		for (uint8_t u8Bit = 0U; u8Bit < 8U; ++u8Bit)
-		{
-			const uint32_t u32LowBit = u32Crc32 & 1U;
-			u32Crc32 >>= 1;
-			if (u32LowBit != 0U)
-			{
-				u32Crc32 ^= 0xEDB88320U;
-			}
-		}
-	}
-	return u32Crc32 ^ UINT32_MAX;
+	return u32OtaCrc32(pu8Data, u32Length);
 }
 
 int iOtaFlashVerifyAppCrc32(const OtaFlashImage *pstImage)

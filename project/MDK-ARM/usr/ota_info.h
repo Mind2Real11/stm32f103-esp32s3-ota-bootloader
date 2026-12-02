@@ -26,6 +26,9 @@ typedef struct
 /* 读出最近一条已提交且记录 CRC 正确的状态。 */
 int iOtaInfoRead(OtaInfo *pstInfo);
 
+/* App 收到更新通知后，在复位前写入 NEED_UPDATE。 */
+int iOtaInfoRequestUpdate(const OtaFlashImage *pstImage);
+
 /* 擦除 App 前保存 UPDATING 和 ESP32 告知的镜像信息。 */
 int iOtaInfoBeginUpdate(const OtaFlashImage *pstImage);
 

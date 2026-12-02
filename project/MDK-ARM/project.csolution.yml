@@ -6,5 +6,8 @@ solution:
     - type: project
       device: STM32F103C8
       optimize: debug
+    - type: App
+      device: STM32F103C8
+      optimize: debug
   projects:
     - project: project.cproject.yml

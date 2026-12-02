@@ -123,7 +123,7 @@ int iOtaInfoRead(OtaInfo *pstInfo)
 	return iOtaInfoScan(pstInfo, &u32NextAddress);
 }
 
-int iOtaInfoBeginUpdate(const OtaFlashImage *pstImage)
+static int iOtaInfoSetPending(const OtaFlashImage *pstImage, uint16_t u16State, uint32_t u32RequiredRecords)
 {
 	if (pstImage == NULL || !bOtaFlashImageSizeValid(pstImage->u32ImageSize))
 	{
@@ -135,13 +135,14 @@ int iOtaInfoBeginUpdate(const OtaFlashImage *pstImage)
 	const int iScanStatus = iOtaInfoScan(&stInfo, &u32NextAddress);
 	const uint32_t u32FreeRecords = (u32OtaInfoLogEndAddress_ - u32NextAddress) / sizeof(OtaInfoRecord);
 
-	if (u32FreeRecords != 0U && iScanStatus == OtaFlashOk && stInfo.u16State == OtaInfoUpdating &&
+	if (u32FreeRecords >= u32RequiredRecords - 1U &&
+		iScanStatus == OtaFlashOk && stInfo.u16State == u16State &&
 		stInfo.stImage.u32ImageSize == pstImage->u32ImageSize &&
 		stInfo.stImage.u32ImageCrc32 == pstImage->u32ImageCrc32)
 	{
 		return OtaFlashOk;
 	}
-	if (u32FreeRecords < 2U)
+	if (u32FreeRecords < u32RequiredRecords)
 	{
 		const int iEraseStatus = iOtaFlashEraseInfoPage();
 		if (iEraseStatus != OtaFlashOk)
@@ -150,7 +151,17 @@ int iOtaInfoBeginUpdate(const OtaFlashImage *pstImage)
 		}
 		u32NextAddress = OtaFlashInfoStartAddress;
 	}
-	return iOtaInfoAppend(u32NextAddress, OtaInfoUpdating, pstImage);
+	return iOtaInfoAppend(u32NextAddress, u16State, pstImage);
+}
+
+int iOtaInfoRequestUpdate(const OtaFlashImage *pstImage)
+{
+	return iOtaInfoSetPending(pstImage, OtaInfoNeedUpdate, 3U);
+}
+
+int iOtaInfoBeginUpdate(const OtaFlashImage *pstImage)
+{
+	return iOtaInfoSetPending(pstImage, OtaInfoUpdating, 2U);
 }
 
 int iOtaInfoCommitApp(void)
